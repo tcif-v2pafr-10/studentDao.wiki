@@ -27,5 +27,7 @@ In dit package staan de klassen:
 * Student
 * StudentGroup
 
+De zijn con
+
 
 
