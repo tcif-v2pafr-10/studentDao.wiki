@@ -32,3 +32,17 @@ De classes zijn geïmplementeerd volgens onderstaand class diagram.
 ![Class Diagram](https://github.com/tcif-v2pafr-10/studentDao/blob/master/blob/Class_Diagram_Pafr_01.jpg)
 
 Deze twee klassen zijn onderdeel van het domeinmodel.
+
+### package pafr.dao
+Dit package is onderdeel van de data access layer. Hier worden de Dao's gedefinieerd. In  eerste instantie werken we met in in memory datastore. Maar als eerste gaan we interfaces maken die op een abstract niveau de toegang tot de data definiëren. Dus je stelt je zelf de vraag welke opraties je met de data wilt uitvoeren. Meestal zijn dit de CRUD operaties plus wat extra zoekfuncties. Zie de class files voor de interfaces:
+* StudentDao
+* StudentGroupDao
+
+### package pafr.dao.memory
+Nu is gedefinieerd wat we met de data willen doen. In de implementatie van deze interfaces gaan we bepalen hoe we het gaan doen. In eerste instantie wordt dus gewerkt met een simpele in memory datastore. De implementaties hiervan zijn:
+* StudentDaoImpl
+* StudentGroupDaoImpl
+
+
+
+
