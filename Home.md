@@ -27,7 +27,8 @@ In dit package staan de klassen:
 * Student
 * StudentGroup
 
-De zijn con
+De classes zijn geïmplementeerd volgens onderstaand class diagram.
 
+![Class Diagram](https://github.com/tcif-v2pafr-10/studentDao/blob/master/blob/Class_Diagram_Pafr_01.jpg)
 
-
+Deze twee klassen zijn onderdeel van het domeinmodel.
