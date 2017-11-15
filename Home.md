@@ -20,6 +20,10 @@ Het project heeft een aantal bestanden in de "root":
 
 Daarnaast zijn er een aantal mappen, source/main/java is de belangrijkste. Hier staan de java class-files. Maven zet src/main/java standaard op het build path. Hier binnen zijn de packages met de class-files.
 
+## Stage 1
+
+We stellen een zeer simpele applicatie voor met een domeinmodel met slecht één klasse.
+
 ## Class-files
 
 ### package pafr.model
