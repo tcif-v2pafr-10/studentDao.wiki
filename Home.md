@@ -94,3 +94,30 @@ In de DAO implementatie klassen zit veel redundante code om een connectie te mak
 checkout in directory:
 
     git checkout step-4
+
+## Step 5
+
+We gaan nu Jpa en Hibernate introduceren.
+
+![Class Diagram](https://github.com/tcif-v2pafr-10/studentDao/blob/master/blob/dao_model_5.JPG)
+
+checkout in directory:
+
+    git checkout step-5
+
+## Step 6
+
+Wanneer een domeinmodel uitgebreid wordt moet veel code gekopieerd worden. Voor elke klasse in het domeinmodel moet een interface en implementatie gemaakt worden. Met name voor de implementatie moet veel code gekopieerd worden en aangepast voor de des betreffende klasse. Dus als je goed kijkt is alleen de domeinklasse steeds anders. De rest van de code is exact het zelfde. Dus als je weet om welke klasse het gaat kan je de code volledig hergebruiken. Java generics bieden hier een oplossing voor.
+
+We definiëren een algemene CRUD dao interface, `GenericDao`. In deze interface worden de standaard crud operaties gedeclareerd met een generic parameter `<T>` op interface niveau. Alle crud operaties worden in de `AbstractDaoJpaImpl` geïmplementeerd op de Hibernate wijze. Sommige methoden zijn zeer simpel zoals het opslaan van een object:
+
+	public void insert(T entity) {
+		em.persist(entity);
+	}
+
+
+![Class Diagram](https://github.com/tcif-v2pafr-10/studentDao/blob/master/blob/dao_model_6.JPG)
+
+checkout in directory:
+
+    git checkout step-6
