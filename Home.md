@@ -2,7 +2,7 @@
 
 ## Inleiding
 
-Dit project gaat stap voor stap uitleggen hoe je goede DAO's maakt (Data Access Object). Uiteindelijk gaan deze DAO's gebruik maken van Hibernate om op een zeer soepele manier data is een database op te slaan en weer ophalen.
+Dit project gaat stap voor stap uitleggen hoe je goede DAO's maakt (Data Access Object). Uiteindelijk gaan deze DAO's gebruik maken van Hibernate om op een zeer soepele manier data in een database op te slaan en weer ophalen.
 
 ## Voorbereiding
 
@@ -82,3 +82,15 @@ In deze stap wordt het domeinmodel met een klasse uitgebreid. We introduceren de
 checkout in directory:
 
     git checkout step-3
+
+Op dit punt moeten goed voor ogen houden wie verantwoordelijk is voor de persistentie van de studenten binnen een groep. Stel ik wil een groep opslaan in de database, moet de dao dan ook de geassocieerde studenten in de database opslaan?
+
+## Step 4
+
+In de DAO implementatie klassen zit veel redundante code om een connectie te maken met een database. Deze code gaan we nu opnemen in een abstracte dao implementatie (`AbstractDaoImpl`).
+
+![Class Diagram](https://github.com/tcif-v2pafr-10/studentDao/blob/master/blob/dao_model_4.JPG)
+
+checkout in directory:
+
+    git checkout step-4
