@@ -41,7 +41,7 @@ In dit package staat de klasse:
 
 De klasse is geïmplementeerd volgens onderstaand class diagram.
 
-![Class Diagram](https://github.com/tcif-v2pafr-10/studentDao/blob/master/blob/domain_model_1.jpg)
+![Class Diagram](https://github.com/tcif-v2pafr-10/studentDao/blob/master/blob/domain_model_1.JPG)
 
 Deze klasse is onderdeel van het domeinmodel.
 
@@ -52,4 +52,10 @@ Dit package is onderdeel van de data access layer. Hier worden de Dao's gedefini
 ### package nl.hu.pafr.dao.memory
 Nu is gedefinieerd wat we met de data willen doen. In de implementatie van deze interfaces gaan we bepalen hoe we het gaan doen. In eerste instantie wordt dus gewerkt met een simpele in memory datastore. De implementaties hiervan zijn:
 * StudentDaoImpl
+
+![Class Diagram](https://github.com/tcif-v2pafr-10/studentDao/blob/master/blob/dao_model_1.JPG)
+
+## Step 2
+
+
 
