@@ -55,6 +55,8 @@ Nu is gedefinieerd wat we met de data willen doen. In de implementatie van deze 
 
 ![Class Diagram](https://github.com/tcif-v2pafr-10/studentDao/blob/master/blob/dao_model_1.JPG)
 
+De client is in ons programma `nl.hu.pafr.Main`. Hier zit een simpele main methode in die puur voor testdoeleinden gebruikt wordt. Het is een representant van een hoger gelegen business of service laag (zie software architectuur).
+
 ## Step 2
 
 In step-1 hebben we een DAO implemetatie gemaakt wat enkel werkt met een lijst in het geheugen. We gaan nu een andere implementatie maken. De interface blijft het zelfde, maar we gaan nu een JDBC implementatie maken van de DAO interface.
@@ -71,7 +73,7 @@ checkout in directory:
 
 ## Step 3
 
-In deze stap wordt het domeinmodel met een klasse uitgebreid. We introduceren de klasse `StudentGroup`.
+In deze stap wordt het domeinmodel met een klasse uitgebreid. We introduceren de klasse `StudentGroup`. Er is een één op ster relatie tussen `Student` en `StudentGroup`. Deze relatie wordt geregeld door een `java.util.List`.
 
 ![Class Diagram](https://github.com/tcif-v2pafr-10/studentDao/blob/master/blob/domain_model_2.JPG)
 
@@ -79,4 +81,4 @@ In deze stap wordt het domeinmodel met een klasse uitgebreid. We introduceren de
 
 checkout in directory:
 
-    git checkout step-2
+    git checkout step-3
