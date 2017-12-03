@@ -57,5 +57,26 @@ Nu is gedefinieerd wat we met de data willen doen. In de implementatie van deze 
 
 ## Step 2
 
+In step-1 hebben we een DAO implemetatie gemaakt wat enkel werkt met een lijst in het geheugen. We gaan nu een andere implementatie maken. De interface blijft het zelfde, maar we gaan nu een JDBC implementatie maken van de DAO interface.
 
+We hebben natuurlijk een database nodig om de data in op te slaan en terug te halen. Ik gebruik een MySQL database, de pom.xml is ook op die wijze geconfigureerd. In de root van het project staat een stukje SQL code om de database met twee tabellen te vullen.
 
+![Class Diagram](https://github.com/tcif-v2pafr-10/studentDao/blob/master/blob/dao_model_2.JPG)
+
+Volgens bovenstaande class diagram wordt een tweede implementatie van de DAO interface gemaakt.
+
+checkout in directory:
+
+    git checkout step-2
+
+## Step 3
+
+In deze stap wordt het domeinmodel met een klasse uitgebreid. We introduceren de klasse `StudentGroup`.
+
+![Class Diagram](https://github.com/tcif-v2pafr-10/studentDao/blob/master/blob/domain_model_2.JPG)
+
+![Class Diagram](https://github.com/tcif-v2pafr-10/studentDao/blob/master/blob/dao_model_3.JPG)
+
+checkout in directory:
+
+    git checkout step-2
