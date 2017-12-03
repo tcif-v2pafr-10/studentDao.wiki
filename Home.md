@@ -97,9 +97,14 @@ checkout in directory:
 
 ## Step 5
 
-We gaan nu Jpa en Hibernate introduceren.
+We gaan nu Jpa en Hibernate introduceren. We gaan de Dao's volgens de Jpa/Hibernate stijl implementeren. We hebben nu geen JDBC connectie maar een Jpa `EntityManager`. Dit is een behoorlijk zwaar onderdeel van de Jpa implementatie. De controle over de sessies en transacties vindt in de aanroepende laag plaats. In ons geval in dat de Main klasse (`nl.hu.pafr.client.Main`). In een back-end applicatie wordt dit geregeld binnen de business laag, deze kent de granulariteit van de objecten.
+
+De connectie met de database wordt in een configuratie bestand geregeld. In de source folder `/src/main/resources/` staat 
+ het bestand `META-INF/persistence.xml`, hierin is de configuratie voor Hibernate beschreven.
 
 ![Class Diagram](https://github.com/tcif-v2pafr-10/studentDao/blob/master/blob/dao_model_5.JPG)
+
+Het spannendste deel van Jpa bevindt zich in de domeinklassen. Hier worden de domeinklasse geannoteerd met Jpa annotaties. De annotatie `@Entity` is de belangrijkste. Deze geeft aan dat objecten van deze klasse door Hibernate behandeld kunnen worden.
 
 checkout in directory:
 
@@ -111,10 +116,9 @@ Wanneer een domeinmodel uitgebreid wordt moet veel code gekopieerd worden. Voor 
 
 We definiëren een algemene CRUD dao interface, `GenericDao`. In deze interface worden de standaard crud operaties gedeclareerd met een generic parameter `<T>` op interface niveau. Alle crud operaties worden in de `AbstractDaoJpaImpl` geïmplementeerd op de Hibernate wijze. Sommige methoden zijn zeer simpel zoals het opslaan van een object:
 
-	public void insert(T entity) {
+	public void create(T entity) {
 		em.persist(entity);
 	}
-
 
 ![Class Diagram](https://github.com/tcif-v2pafr-10/studentDao/blob/master/blob/dao_model_6.JPG)
 
