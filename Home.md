@@ -61,15 +61,34 @@ De client is in ons programma `nl.hu.pafr.Main`. Hier zit een simpele main metho
 
 ## Step 2
 
-In step-1 hebben we een DAO implemetatie gemaakt wat enkel werkt met een lijst in het geheugen. We gaan nu een andere implementatie maken. De interface blijft het zelfde, maar we gaan nu een JDBC implementatie maken van de DAO interface.
+In step-1 hebben we een DAO implementatie gemaakt wat enkel werkt met een lijst in het geheugen. We gaan nu een andere implementatie maken. De interface blijft het zelfde, maar we gaan nu een JDBC implementatie maken van de DAO interface.
 
-We hebben natuurlijk een database nodig om de data in op te slaan en terug te halen. Ik gebruik een MySQL database, de pom.xml is ook op die wijze geconfigureerd. In de root van het project staat een stukje SQL code om de database met twee tabellen te vullen.
+We hebben natuurlijk een database nodig om de data in op te slaan en terug te halen. Ik gebruik een MySQL database, de pom.xml is ook op die wijze geconfigureerd. In de root van het project staat een stukje SQL code om de database met twee tabellen te vullen. Het databaseschema in GIT is niet compleet, hieronder de complete versie:
+
+    CREATE TABLE IF NOT EXISTS `student_group` (
+        `id` int(11) NOT NULL,
+        `code` varchar(20) NOT NULL,
+        PRIMARY KEY (`id`)
+    ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+    CREATE TABLE IF NOT EXISTS `student` (
+        `id` int(11) NOT NULL,
+        `number` varchar(10) NOT NULL,
+        `name` varchar(40) NOT NULL,
+        `email` varchar(40) NOT NULL,
+        `student_group_id` int(11) NOT NULL,
+        PRIMARY KEY (`id`),
+        CONSTRAINT FK_student_group FOREIGN KEY (student_group_id)
+        REFERENCES student_group(id)
+    ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+Zorg dat je in je RDBMS een database aanmaakt met de naam `pafr`.
 
 ![Class Diagram](https://github.com/tcif-v2pafr-10/studentDao/blob/master/blob/dao_model_2.JPG)
 
 Volgens bovenstaande class diagram wordt een tweede implementatie van de DAO interface gemaakt.
 
-checkout in directory:
+Bovenstaande verwerkt in:
 
     git checkout tags/step-2
 
@@ -81,7 +100,8 @@ In deze stap wordt het domeinmodel met een klasse uitgebreid. We introduceren de
 
 ![Class Diagram](https://github.com/tcif-v2pafr-10/studentDao/blob/master/blob/dao_model_3.JPG)
 
-checkout in directory:
+
+Bovenstaande verwerkt in:
 
     git checkout tags/step-3
 
@@ -93,7 +113,7 @@ In de DAO implementatie klassen zit veel redundante code om een connectie te mak
 
 ![Class Diagram](https://github.com/tcif-v2pafr-10/studentDao/blob/master/blob/dao_model_4.JPG)
 
-checkout in directory:
+Bovenstaande verwerkt in:
 
     git checkout tags/step-4
 
@@ -116,7 +136,7 @@ In eerdere versies van Hibernate werd de mapping tussen de objecten en de tabell
 
 De property geeft Hibernate de opdracht om de tabellen in de database aan te maken, ddl staat voor Data Definition Language. Zie de hibernate documentatie voor andere opties.
 
-checkout in directory:
+Bovenstaande verwerkt in:
 
     git checkout tags/step-5
 
@@ -178,7 +198,7 @@ De generieke methoden zijn al geïmplementeerd wat overblijft is de specifieke m
 
 ![Class Diagram](https://github.com/tcif-v2pafr-10/studentDao/blob/master/blob/dao_model_6.JPG)
 
-checkout in directory:
+Bovenstaande verwerkt in:
 
     git checkout tags/step-6
 
