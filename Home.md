@@ -75,7 +75,7 @@ checkout in directory:
 
 ## Step 3
 
-In deze stap wordt het domeinmodel met een klasse uitgebreid. We introduceren de klasse `StudentGroup`. Er is een één op ster relatie tussen `Student` en `StudentGroup`. Deze relatie wordt geregeld door een `java.util.List`.
+In deze stap wordt het domeinmodel met een klasse uitgebreid. We introduceren de klasse `StudentGroup`. Er is een één op ster relatie tussen `Student` en `StudentGroup`. Deze relatie wordt geregeld door een `java.util.ArrayList`.
 
 ![Class Diagram](https://github.com/tcif-v2pafr-10/studentDao/blob/master/blob/domain_model_2.JPG)
 
@@ -85,7 +85,7 @@ checkout in directory:
 
     git checkout tags/step-3
 
-Op dit punt moeten goed voor ogen houden wie verantwoordelijk is voor de persistentie van de studenten binnen een groep. Stel ik wil een groep opslaan in de database, moet de dao dan ook de geassocieerde studenten in de database opslaan?
+Op dit punt moeten goed voor ogen houden wie verantwoordelijk is voor de persistentie van de studenten binnen een groep. Stel ik wil een groep opslaan in de database, moet de dao dan ook de geassocieerde studenten in de database opslaan? Er zijn geen eenduidige strategieën voor.
 
 ## Step 4
 
@@ -99,7 +99,9 @@ checkout in directory:
 
 ## Step 5
 
-We gaan nu Jpa en Hibernate introduceren. We gaan de Dao's volgens de Jpa/Hibernate stijl implementeren. We hebben nu geen JDBC connectie maar een Jpa `EntityManager`. Dit is een behoorlijk zwaar onderdeel van de Jpa implementatie. De controle over de sessies en transacties vindt in de aanroepende laag plaats. In ons geval in dat de Main klasse (`nl.hu.pafr.client.Main`). In een back-end applicatie wordt dit geregeld binnen de business laag, deze kent de granulariteit van de objecten.
+We gaan nu Jpa en Hibernate introduceren. Hibernate is een implementatie van een ORM framework. ORM staat voor Object Relational Mapping en maakt het werken met objecten i.c.m. een database mogelijk. Queries in HQL zijn object queries en geen database SQL queries. Het lijkt dus als of je met een object georiënteerde database praat. De mapping tussen je domeinmodel klassen en de tabellen in de database wordt geregeld door annotaties binnen je domeinklasse.
+
+We gaan de Dao's volgens de Jpa/Hibernate stijl implementeren. We hebben nu geen JDBC connectie maar een Jpa `EntityManager`.  Dit is een behoorlijk zwaar onderdeel van de Jpa implementatie. De controle over de sessies en transacties vindt in de aanroepende laag plaats. In ons geval in dat de Main klasse (`nl.hu.pafr.client.Main`). In een back-end applicatie wordt dit geregeld binnen de business laag, deze kent de granulariteit van de objecten.
 
 De connectie met de database wordt in een configuratie bestand geregeld. In de source folder `/src/main/resources/` staat 
  het bestand `META-INF/persistence.xml`, hierin is de configuratie voor Hibernate beschreven.
@@ -107,6 +109,12 @@ De connectie met de database wordt in een configuratie bestand geregeld. In de s
 ![Class Diagram](https://github.com/tcif-v2pafr-10/studentDao/blob/master/blob/dao_model_5.JPG)
 
 Het spannendste deel van Jpa bevindt zich in de domeinklassen. Hier worden de domeinklasse geannoteerd met Jpa annotaties. De annotatie `@Entity` is de belangrijkste. Deze geeft aan dat objecten van deze klasse door Hibernate behandeld kunnen worden.
+
+In eerdere versies van Hibernate werd de mapping tussen de objecten en de tabellen door xml-bestanden gefaciliteerd. Dit was zeer foutgevoeling, omdat de xml pas runtime geparsed wordt en dus dan ook dan pas de eventuele fouten aan het licht komen. Er is nog wel een xml bestand (`persistence.xml`) nodig om de basale configuratie in op te nemen. Dit bestand staat op het class-path (`src/main/resources/META-INF/persistence.xml`). Naast de standaard JDBC connection strings staat er iets opvallends:
+
+    <property name="hibernate.hbm2ddl.auto" value="create" />
+
+De property geeft Hibernate de opdracht om de tabellen in de database aan te maken, ddl staat voor Data Definition Language. Zie de hibernate documentatie voor andere opties.
 
 checkout in directory:
 
