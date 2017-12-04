@@ -15,7 +15,7 @@ Clone het project naar je local repository en importeer het project in je favori
 ***
 clone:
 
-    git clone --branch step-1 https://github.com/tcif-v2pafr-10/studentDao.git
+    git clone https://github.com/tcif-v2pafr-10/studentDao.git
 
 checkout in directory:
 
