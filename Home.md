@@ -153,7 +153,20 @@ De variabele `type` bevat de naam van de klasse, hiermee kunnen nu ook HQL queri
 		return entities;
 	}
 
-We hebben nu een abstracte klasse en een interface. Beide gaan we gebruiken (`extends` en `implementends`) in de `StudentDaoJpaImpl`. De generieke methoden zijn al geimplementeerd wat rest is de specifieke methode `getByNumber`.
+We hebben nu een abstracte klasse en een interface. Beide gaan we gebruiken (`extends` en `implementends`) in de `StudentDaoJpaImpl`. 
+
+	public class StudentDaoJpaImpl extends AbstractDaoJpaImpl<Student> implements StudentDao {
+
+De generieke methoden zijn al geïmplementeerd wat overblijft is de specifieke methode `getByNumber`. Deze kan als volgt geïmplementeerd worden.
+
+	public Student getByNumber(String number) {
+		@SuppressWarnings("unchecked")
+		List<Student> students = (List<Student>) em.createQuery("from Student where number=" + number).getResultList();
+		if (!students.isEmpty()) {
+			return students.get(0);
+		}
+		return null;
+	}
 
 ![Class Diagram](https://github.com/tcif-v2pafr-10/studentDao/blob/master/blob/dao_model_6.JPG)
 
