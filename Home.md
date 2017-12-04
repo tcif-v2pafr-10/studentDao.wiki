@@ -19,7 +19,7 @@ clone:
 
 checkout in directory:
 
-    git checkout step-1
+    git checkout tags/step-1
 
 ## De initiële projectstructuur
 
@@ -69,7 +69,7 @@ Volgens bovenstaande class diagram wordt een tweede implementatie van de DAO int
 
 checkout in directory:
 
-    git checkout step-2
+    git checkout tags/step-2
 
 ## Step 3
 
@@ -81,7 +81,7 @@ In deze stap wordt het domeinmodel met een klasse uitgebreid. We introduceren de
 
 checkout in directory:
 
-    git checkout step-3
+    git checkout tags/step-3
 
 Op dit punt moeten goed voor ogen houden wie verantwoordelijk is voor de persistentie van de studenten binnen een groep. Stel ik wil een groep opslaan in de database, moet de dao dan ook de geassocieerde studenten in de database opslaan?
 
@@ -93,7 +93,7 @@ In de DAO implementatie klassen zit veel redundante code om een connectie te mak
 
 checkout in directory:
 
-    git checkout step-4
+    git checkout tags/step-4
 
 ## Step 5
 
@@ -108,7 +108,7 @@ Het spannendste deel van Jpa bevindt zich in de domeinklassen. Hier worden de do
 
 checkout in directory:
 
-    git checkout step-5
+    git checkout tags/step-5
 
 ## Step 6
 
@@ -124,4 +124,4 @@ We definiëren een algemene CRUD dao interface, `GenericDao`. In deze interface 
 
 checkout in directory:
 
-    git checkout step-6
+    git checkout tags/step-6
