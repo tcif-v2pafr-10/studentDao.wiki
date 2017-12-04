@@ -6,11 +6,11 @@ Dit project gaat stap voor stap uitleggen hoe je goede DAO's maakt (Data Access 
 
 ## Voorbereiding
 
-Het project maakt gebruik van Maven 3. Download dit framework wanneer je hier nog geen gebruik van hebt maakt. In sommige IDE's is dit standaard opgenomen. Ik maak gebruik van Eclipse, hiervoor is een plugin beschikbaar.
+Het project maakt gebruik van Maven 3. Download dit framework wanneer je hier nog geen gebruik van hebt maakt. In sommige IDE's is dit standaard opgenomen. Ik maak gebruik van Eclipse, hiervoor is een plugin beschikbaar. Daarnaast heb je relationele database nodig die een JDBC koppeling ondersteund. Ik maak gebruik van MySQL.
 
 ## Git Clone
 
-Clone het project naar je local repository en importeer het project in je favoriete IDE.
+Clone het project naar je local repository en importeer het project in je favoriete IDE. Zorg dat het een Maven project is of wordt. De dependencies worden automatisch opgehaald.
 
 ***
 clone:
@@ -20,6 +20,8 @@ clone:
 checkout in directory:
 
     git checkout tags/step-1
+
+Zorg dat het een Maven project is of wordt. De dependencies worden automatisch opgehaald.
 
 ## De initiële projectstructuur
 
@@ -114,14 +116,51 @@ checkout in directory:
 
 Wanneer een domeinmodel uitgebreid wordt moet veel code gekopieerd worden. Voor elke klasse in het domeinmodel moet een interface en implementatie gemaakt worden. Met name voor de implementatie moet veel code gekopieerd worden en aangepast voor de des betreffende klasse. Dus als je goed kijkt is alleen de domeinklasse steeds anders. De rest van de code is exact het zelfde. Dus als je weet om welke klasse het gaat kan je de code volledig hergebruiken. Java generics bieden hier een oplossing voor.
 
-We definiëren een algemene CRUD dao interface, `GenericDao`. In deze interface worden de standaard crud operaties gedeclareerd met een generic parameter `<T>` op interface niveau. Alle crud operaties worden in de `AbstractDaoJpaImpl` geïmplementeerd op de Hibernate wijze. Sommige methoden zijn zeer simpel zoals het opslaan van een object:
+We definiëren een algemene CRUD dao interface, `GenericDao`. In deze interface worden de standaard crud operaties gedeclareerd met een generic parameter `<T>` op interface niveau. De interface declareert alle standaard Dao-operaties op een domeinklasse.
+
+public interface GenericDao<T> {
+	T findById(int id);
+	void update(T entity);
+	void delete(T entity);
+	List<T> getAll();
+	void insert(T entity);
+}
+
+Voor elke domeinklasse gaan we de `GenericDao` extenden en krijgen dan een interface met een type zoals onderstaand voorbeeld van de StudentDao. De declaratie van een Dao specifieke methode moet wel gedaan worden. zoals `getByNumber` specifiek is voor de StudentDao.
+
+public interface StudentDao extends GenericDao<Student> {
+	public Student getByNumber(String string);
+}
+
+Uiteindelijk wordt de `StudentDao` ook geïmplementeerd, maar niet de standaard methode die gedeclareerd zijn in de `GenericDao`. Deze laatsten worden geïmplementeerd in de `AbstractDaoJpaImpl`.
+
+Alle crud operaties worden in de `AbstractDaoJpaImpl` geïmplementeerd op de Hibernate wijze. Sommige methoden zijn zeer simpel zoals het opslaan van een object:
 
 	public void create(T entity) {
 		em.persist(entity);
 	}
+
+Het stukje code in de constructor van de AbstractDaoJpaImpl wordt de naam van de Generic `<T>` op gehaald.
+
+	Type t = getClass().getGenericSuperclass();
+	ParameterizedType pt = (ParameterizedType) t;
+	type = (Class<T>) pt.getActualTypeArguments()[0];
+
+De variabele `type` bevat de naam van de klasse, hiermee kunnen nu ook HQL queries uitgevoerd worden. De `getAll` methode  geeft hier een voorbeeld van:
+
+	public List<T> getAll() {
+		List<T> entities = (List<T>) em.createQuery("from "+type.getName()).getResultList();
+		return entities;
+	}
+
+We hebben nu een abstracte klasse en een interface. Beide gaan we gebruiken (`extends` en `implementends`) in de `StudentDaoJpaImpl`. De generieke methoden zijn al geimplementeerd wat rest is de specifieke methode `getByNumber`.
 
 ![Class Diagram](https://github.com/tcif-v2pafr-10/studentDao/blob/master/blob/dao_model_6.JPG)
 
 checkout in directory:
 
     git checkout tags/step-6
+
+## Step 7
+
+Het domeinmodel wordt verder uitgebreid, wordt vervolgd!
